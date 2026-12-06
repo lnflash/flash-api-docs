@@ -5,6 +5,10 @@ on:
     - cron: '0 0 * * *'  # Run daily at midnight
   workflow_dispatch:  # Allow manual triggers
 
+# The org default token is read-only; this workflow pushes commits and tags.
+permissions:
+  contents: write
+
 jobs:
   update-docs:
     runs-on: ubuntu-latest
